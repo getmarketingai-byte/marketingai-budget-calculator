@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing Budget Calculator — Free AU Business Tool</title>
+  <meta name="description" content="Calculate your ideal marketing budget instantly. Free tool for Australian businesses.">
+  <meta property="og:title" content="Marketing Budget Calculator — Free AU Business Tool">
+  <meta property="og:description" content="Calculate your ideal marketing budget instantly. Free tool for Australian businesses.">
+  <meta property="og:type" content="website">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076137753154472"
+      crossorigin="anonymous"></script>
+  <!-- Vercel Analytics -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Vercel Speed Insights -->
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    header .logo span { color: #6c63ff; }
+
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff;
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin: -28px auto 32px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #666;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      border-color: #6c63ff;
+      background: #6c63ff;
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .calc-section h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #1a1a2e;
+    }
+
+    .calc-section .method-desc {
+      font-size: 0.88rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    .input-group .hint {
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .input-row:focus-within {
+      border-color: #6c63ff;
+    }
+
+    .input-prefix, .input-suffix {
+      background: #f0eeff;
+      color: #6c63ff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 14px;
+      flex-shrink: 0;
+    }
+
+    .input-row input[type="number"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      font-size: 1.05rem;
+      outline: none;
+      background: transparent;
+    }
+
+    .input-group input[type="number"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .input-group input[type="number"]:focus {
+      border-color: #6c63ff;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #6c63ff;
+    }
+
+    .slider-val {
+      font-weight: 700;
+      color: #6c63ff;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .calc-btn {
+      width: 100%;
+      padding: 14px;
+      background: #6c63ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .calc-btn:hover { background: #5a52e0; }
+
+    .result-box {
+      display: none;
+      background: #f0eeff;
+      border: 2px solid #6c63ff;
+      border-radius: 10px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .result-box.visible { display: block; }
+
+    .result-headline {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .result-item {
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .result-item .val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #6c63ff;
+    }
+
+    .result-item .lbl {
+      font-size: 0.78rem;
+      color: #777;
+      margin-top: 2px;
+    }
+
+    .result-note {
+      font-size: 0.83rem;
+      color: #555;
+      text-align: center;
+      padding: 10px 12px;
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 28px 0;
+    }
+
+    .optin-section {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .optin-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .optin-section p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .optin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .optin-form input[type="email"],
+    .optin-form input[type="text"] {
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .optin-form input:focus { border-color: #6c63ff; }
+
+    .optin-form .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: #555;
+    }
+
+    .optin-form .consent-row input[type="checkbox"] {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .optin-form button {
+      padding: 12px;
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .optin-form button:hover { background: #0f3460; }
+
+    .optin-success {
+      display: none;
+      background: #d4edda;
+      color: #155724;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      color: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .cta-section h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .cta-section p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 20px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #6c63ff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .cta-btn:hover { background: #5a52e0; }
+
+    .disclaimer {
+      font-size: 0.8rem;
+      color: #888;
+      text-align: center;
+      padding: 12px 24px 24px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .info-section {
+      margin-bottom: 40px;
+    }
+
+    .info-section h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .info-section p {
+      color: #444;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .benchmark-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .benchmark-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .benchmark-card .sector {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .benchmark-card .rate {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #6c63ff;
+    }
+
+    .benchmark-card .note {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    footer {
+      background: #1a1a2e;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px; }
+      .tabs { flex-direction: column; }
+      .result-item .val { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="https://marketing-ai-psi-nine.vercel.app/" class="logo">Marketing<span>AI</span></a>
+</header>
+
+<div class="hero">
+  <h1>Marketing Budget Calculator</h1>
+  <p>Calculate your ideal marketing budget for your Australian business — revenue-based or goal-based.</p>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('revenue')">Method A: Revenue %</button>
+      <button class="tab-btn" onclick="switchTab('goal')">Method B: Goal-Based</button>
+    </div>
+
+    <!-- Method A: Revenue-Based -->
+    <div class="tab-panel active" id="tab-revenue">
+      <div class="calc-section">
+        <h2>Revenue-Based Marketing Budget</h2>
+        <p class="method-desc">Industry standard: AU service businesses typically spend 5–8% of annual revenue on marketing.</p>
+
+        <div class="input-group">
+          <label for="rev-annual">Annual Revenue (AUD)</label>
+          <div class="hint">Your current or projected annual business revenue</div>
+          <div class="input-row">
+            <span class="input-prefix">$</span>
+            <input type="number" id="rev-annual" placeholder="e.g. 500000" min="0" step="1000">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="rev-pct">Target Marketing % <span id="rev-pct-display" style="color:#6c63ff">7%</span></label>
+          <div class="hint">5–10% is standard for AU service businesses. New businesses or growth phases often spend more.</div>
+          <div class="slider-row">
+            <input type="range" id="rev-pct" min="1" max="20" value="7" step="1" oninput="updateSlider('rev-pct', 'rev-pct-display', '%')">
+            <span class="slider-val" id="rev-slider-label">7%</span>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calcRevenue()">Calculate My Marketing Budget</button>
+
+        <div class="result-box" id="result-revenue">
+          <div class="result-headline">Your Recommended Marketing Budget</div>
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="val" id="val-rev-annual">—</div>
+              <div class="lbl">Annual Budget</div>
+            </div>
+            <div class="result-item">
+              <div class="val" id="val-rev-monthly">—</div>
+              <div class="lbl">Monthly Budget</div>
+            </div>
+            <div class="result-item">
+              <div class="val" id="val-rev-weekly">—</div>
+              <div class="lbl">Weekly Budget</div>
+            </div>
+          </div>
+          <div class="result-note" id="result-revenue-note"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Method B: Goal-Based -->
+    <div class="tab-panel" id="tab-goal">
+      <div class="calc-section">
+        <h2>Goal-Based Marketing Budget</h2>
+        <p class="method-desc">Work backwards from your revenue goal to calculate the spend required to hit it.</p>
+
+        <div class="input-group">
+          <label for="goal-revenue">Revenue Goal (AUD / year)</label>
+          <div class="hint">How much revenue do you want to generate this year?</div>
+          <div class="input-row">
+            <span class="input-prefix">$</span>
+            <input type="number" id="goal-revenue" placeholder="e.g. 200000" min="0" step="1000">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="goal-deal">Average Deal Value (AUD)</label>
+          <div class="hint">Average revenue per new client or sale</div>
+          <div class="input-row">
+            <span class="input-prefix">$</span>
+            <input type="number" id="goal-deal" placeholder="e.g. 2500" min="1" step="100">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="goal-conv">Lead-to-Client Conversion Rate <span id="goal-conv-display" style="color:#6c63ff">20%</span></label>
+          <div class="hint">What % of leads convert to paying clients? AU service businesses typically see 10–30%.</div>
+          <div class="slider-row">
+            <input type="range" id="goal-conv" min="1" max="80" value="20" step="1" oninput="updateSlider('goal-conv', 'goal-conv-display', '%')">
+            <span class="slider-val" id="goal-conv-slider-label">20%</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="goal-cpl">Cost Per Lead (AUD)</label>
+          <div class="hint">Estimated cost to generate one qualified lead (ads, content, referral costs). Not sure? Try $50–$150 for AU service businesses.</div>
+          <div class="input-row">
+            <span class="input-prefix">$</span>
+            <input type="number" id="goal-cpl" placeholder="e.g. 75" min="1" step="5">
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calcGoal()">Calculate Required Budget</button>
+
+        <div class="result-box" id="result-goal">
+          <div class="result-headline">Budget Required to Hit Your Revenue Goal</div>
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="val" id="val-goal-leads">—</div>
+              <div class="lbl">Leads Required</div>
+            </div>
+            <div class="result-item">
+              <div class="val" id="val-goal-clients">—</div>
+              <div class="lbl">Clients Required</div>
+            </div>
+            <div class="result-item">
+              <div class="val" id="val-goal-annual">—</div>
+              <div class="lbl">Annual Budget</div>
+            </div>
+            <div class="result-item">
+              <div class="val" id="val-goal-monthly">—</div>
+              <div class="lbl">Monthly Budget</div>
+            </div>
+          </div>
+          <div class="result-note" id="result-goal-note"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Opt-in -->
+  <div class="optin-section">
+    <h3>Get AU Marketing Budget Benchmarks by Industry</h3>
+    <p>We'll email you marketing spend benchmarks across Australian industries — trades, professional services, health, retail, and more — so you can see what businesses like yours actually invest.</p>
+    <form class="optin-form" id="optin-form" onsubmit="submitOptin(event)">
+      <input type="text" name="fields[name]" placeholder="First name" required>
+      <input type="email" name="fields[email]" placeholder="Email address" required>
+      <div class="consent-row">
+        <input type="checkbox" id="consent" required>
+        <label for="consent">I agree to receive the benchmarks email from MarketingAI. I can unsubscribe at any time. (Australian Spam Act 2003 compliant.)</label>
+      </div>
+      <button type="submit">Send Me the Benchmarks</button>
+    </form>
+    <div class="optin-success" id="optin-success">✓ You're in — benchmarks on the way.</div>
+  </div>
+
+  <!-- $149 CTA -->
+  <div class="cta-section">
+    <h3>Want a Done-With-You Marketing System? MarketingAI — $149 once-off setup.</h3>
+    <p>LinkedIn content calendar, outreach templates, and email nurture sequence — built to your business. You run it. No retainer.</p>
+    <a href="https://buy.stripe.com/cNi8wR0wZd8lePh01cbsc00" class="cta-btn">Get the $149 Setup →</a>
+  </div>
+
+  <div class="disclaimer">
+    Outcomes vary by business, market, offer quality, and execution consistency. MarketingAI configures and delivers marketing systems — results are not guaranteed and depend on how the client uses the system in their specific context.
+  </div>
+
+  <!-- Info / SEO copy -->
+  <div class="info-section">
+    <h2>How Much Should You Spend on Marketing?</h2>
+    <p>One of the most common questions from Australian small business owners is: <strong>how much should I spend on marketing?</strong> The answer depends on your revenue, growth stage, and industry — but there are established benchmarks that give you a solid starting point.</p>
+
+    <p>The most common rule of thumb for AU service businesses is to allocate <strong>5–8% of annual revenue</strong> to marketing. Businesses in a growth phase, or those entering a new market, often invest 10–15% to build awareness faster. Established businesses with strong word-of-mouth referrals may spend less — around 3–5%.</p>
+
+    <p>The goal-based method gives you a more precise figure. If you know your revenue target, average deal value, and roughly what it costs you to generate a lead, you can work backwards to the exact spend required. This approach is especially useful for businesses running paid ads, content marketing, or outbound sequences where cost-per-lead is trackable.</p>
+
+    <p>Whatever method you use, treat your marketing budget as an investment with an expected return — not a fixed cost. Review it quarterly and adjust based on what's generating leads and what isn't.</p>
+
+    <h2 style="margin-top:28px; font-size:1.2rem;">AU Marketing Spend Benchmarks by Industry</h2>
+    <p>Indicative benchmarks for Australian businesses. Actual spend varies by growth stage, competition, and channel mix.</p>
+
+    <div class="benchmark-grid">
+      <div class="benchmark-card">
+        <div class="sector">Professional Services</div>
+        <div class="rate">5–8%</div>
+        <div class="note">Consulting, legal, accounting</div>
+      </div>
+      <div class="benchmark-card">
+        <div class="sector">Health & Allied Health</div>
+        <div class="rate">6–10%</div>
+        <div class="note">Physio, chiro, psychology</div>
+      </div>
+      <div class="benchmark-card">
+        <div class="sector">Trades & Construction</div>
+        <div class="rate">3–6%</div>
+        <div class="note">Lower spend, referral-heavy</div>
+      </div>
+      <div class="benchmark-card">
+        <div class="sector">Retail / eCommerce</div>
+        <div class="rate">8–12%</div>
+        <div class="note">Higher ad spend required</div>
+      </div>
+      <div class="benchmark-card">
+        <div class="sector">Technology / SaaS</div>
+        <div class="rate">10–20%</div>
+        <div class="note">Growth-stage companies</div>
+      </div>
+      <div class="benchmark-card">
+        <div class="sector">Hospitality / Food</div>
+        <div class="rate">4–8%</div>
+        <div class="note">Local SEO + social focus</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 MarketingAI · <a href="https://marketing-ai-psi-nine.vercel.app/">marketing-ai-psi-nine.vercel.app</a></p>
+</footer>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', ['revenue', 'goal'][i] === tab);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  function updateSlider(sliderId, displayId, suffix) {
+    const val = document.getElementById(sliderId).value;
+    document.getElementById(displayId).textContent = val + suffix;
+    // sync the separate slider label if it exists
+    const labelId = sliderId + '-slider-label';
+    const label = document.getElementById(labelId);
+    if (label) label.textContent = val + suffix;
+  }
+
+  function fmtAUD(n) {
+    if (n >= 1000000) return '$' + (n / 1000000).toFixed(1) + 'M';
+    if (n >= 10000) return '$' + Math.round(n / 1000) + 'k';
+    return '$' + Math.round(n).toLocaleString('en-AU');
+  }
+
+  function calcRevenue() {
+    const revenue = parseFloat(document.getElementById('rev-annual').value);
+    const pct = parseFloat(document.getElementById('rev-pct').value);
+
+    if (!revenue || revenue <= 0) {
+      alert('Please enter your annual revenue.');
+      return;
+    }
+
+    const annual = revenue * (pct / 100);
+    const monthly = annual / 12;
+    const weekly = annual / 52;
+
+    document.getElementById('val-rev-annual').textContent = fmtAUD(annual);
+    document.getElementById('val-rev-monthly').textContent = fmtAUD(monthly);
+    document.getElementById('val-rev-weekly').textContent = fmtAUD(weekly);
+
+    let note = '';
+    if (pct <= 3) {
+      note = 'At ' + pct + '%, this is a maintenance-level spend. Suitable for stable businesses with strong referrals and no growth targets.';
+    } else if (pct <= 7) {
+      note = 'At ' + pct + '%, this sits within the AU industry standard range (5–8%). A balanced allocation for steady growth.';
+    } else if (pct <= 12) {
+      note = 'At ' + pct + '%, this is a growth-mode investment. Typical for businesses actively expanding into new markets or audiences.';
+    } else {
+      note = 'At ' + pct + '%, this is an aggressive growth allocation — common in competitive industries or product launch phases.';
+    }
+
+    document.getElementById('result-revenue-note').textContent = note;
+    document.getElementById('result-revenue').classList.add('visible');
+  }
+
+  function calcGoal() {
+    const revenueGoal = parseFloat(document.getElementById('goal-revenue').value);
+    const dealValue = parseFloat(document.getElementById('goal-deal').value);
+    const convRate = parseFloat(document.getElementById('goal-conv').value);
+    const cpl = parseFloat(document.getElementById('goal-cpl').value);
+
+    if (!revenueGoal || revenueGoal <= 0) { alert('Please enter your revenue goal.'); return; }
+    if (!dealValue || dealValue <= 0) { alert('Please enter your average deal value.'); return; }
+    if (!cpl || cpl <= 0) { alert('Please enter your cost per lead.'); return; }
+
+    const clientsRequired = Math.ceil(revenueGoal / dealValue);
+    const leadsRequired = Math.ceil(clientsRequired / (convRate / 100));
+    const annualBudget = leadsRequired * cpl;
+    const monthlyBudget = annualBudget / 12;
+
+    document.getElementById('val-goal-leads').textContent = leadsRequired.toLocaleString('en-AU');
+    document.getElementById('val-goal-clients').textContent = clientsRequired.toLocaleString('en-AU');
+    document.getElementById('val-goal-annual').textContent = fmtAUD(annualBudget);
+    document.getElementById('val-goal-monthly').textContent = fmtAUD(monthlyBudget);
+
+    const revenueMultiple = revenueGoal / annualBudget;
+    document.getElementById('result-goal-note').textContent =
+      'To hit your $' + Math.round(revenueGoal).toLocaleString('en-AU') + ' goal, you need ' +
+      leadsRequired.toLocaleString('en-AU') + ' leads and ' + clientsRequired.toLocaleString('en-AU') +
+      ' new clients. At a ' + Math.round(revenueMultiple * 10) / 10 + 'x revenue multiple, every $1 invested in marketing should return $' +
+      (Math.round(revenueMultiple * 10) / 10).toFixed(1) + ' in revenue.';
+
+    document.getElementById('result-goal').classList.add('visible');
+  }
+
+  function submitOptin(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+
+    fetch('https://assets.mailerlite.com/jsonp/2282416/forms/185339817098216933/subscribe', {
+      method: 'POST',
+      body: data
+    }).then(() => {
+      form.style.display = 'none';
+      document.getElementById('optin-success').style.display = 'block';
+    }).catch(() => {
+      form.style.display = 'none';
+      document.getElementById('optin-success').style.display = 'block';
+    });
+  }
+</script>
+
+</body>
+</html>
